@@ -1,0 +1,396 @@
+{
+  "name": "Portfolio Demo - Triagem Service Desk (SARA-inspired)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "s1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s2f1",
+              "name": "request_text",
+              "value": "Meu computador está lento e preciso de suporte.",
+              "type": "string"
+            },
+            {
+              "id": "s2f2",
+              "name": "technical_category",
+              "value": "COMPUTADOR",
+              "type": "string"
+            },
+            {
+              "id": "s2f3",
+              "name": "contact_reference",
+              "value": "contact_demo_002",
+              "type": "string"
+            },
+            {
+              "id": "s2f4",
+              "name": "ticket_creation_confirmed",
+              "value": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "s2",
+      "name": "Synthetic Ticket Request",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.technical_category }}",
+                    "rightValue": "COMPUTADOR",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.technical_category }}",
+                    "rightValue": "INFRAESTRUTURA",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.technical_category }}",
+                    "rightValue": "FIREWALL",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.technical_category }}",
+                    "rightValue": "BITDEFENDER",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.technical_category }}",
+                    "rightValue": "COVEBACKUP",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "s3",
+      "name": "Validate Technical Category",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s4",
+              "name": "queue",
+              "value": "COMPUTADOR",
+              "type": "string"
+            },
+            {
+              "id": "s5",
+              "name": "integration",
+              "value": "MOCK_ONLY",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "s4",
+      "name": "Demo Queue - Computer",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1000,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s6",
+              "name": "queue",
+              "value": "INFRAESTRUTURA",
+              "type": "string"
+            },
+            {
+              "id": "s7",
+              "name": "integration",
+              "value": "MOCK_ONLY",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "s5",
+      "name": "Demo Queue - Infrastructure",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1000,
+        190
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s8",
+              "name": "queue",
+              "value": "FIREWALL",
+              "type": "string"
+            },
+            {
+              "id": "s9",
+              "name": "integration",
+              "value": "MOCK_ONLY",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "s6",
+      "name": "Demo Queue - Firewall",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1000,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s10",
+              "name": "queue",
+              "value": "BITDEFENDER",
+              "type": "string"
+            },
+            {
+              "id": "s11",
+              "name": "integration",
+              "value": "MOCK_ONLY",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "s7",
+      "name": "Demo Queue - BitDefender",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1000,
+        410
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s12",
+              "name": "queue",
+              "value": "COVEBACKUP",
+              "type": "string"
+            },
+            {
+              "id": "s13",
+              "name": "integration",
+              "value": "MOCK_ONLY",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "s8",
+      "name": "Demo Queue - CoveBackup",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1000,
+        520
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic Ticket Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic Ticket Request": {
+      "main": [
+        [
+          {
+            "node": "Validate Technical Category",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Technical Category": {
+      "main": [
+        [
+          {
+            "node": "Demo Queue - Computer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Demo Queue - Infrastructure",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Demo Queue - Firewall",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Demo Queue - BitDefender",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Demo Queue - CoveBackup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00000000-0000-4000-8000-000000000002",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

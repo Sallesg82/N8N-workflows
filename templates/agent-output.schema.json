@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentClassification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["category", "confidence", "needs_clarification"],
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": ["SUPORTE", "FINANCEIRO", "COMERCIAL", "COMPUTADOR", "INFRAESTRUTURA", "FIREWALL", "BITDEFENDER", "COVEBACKUP", "UNKNOWN"]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "needs_clarification": {
+      "type": "boolean"
+    },
+    "reason_code": {
+      "type": "string",
+      "maxLength": 80
+    }
+  }
+}

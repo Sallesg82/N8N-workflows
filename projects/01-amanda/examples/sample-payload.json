@@ -1,0 +1,18 @@
+{
+  "event_id": "evt_demo_001",
+  "tenant_id": "tenant_demo",
+  "conversation_id": "conv_demo_001",
+  "contact": {
+    "external_id": "contact_demo_001",
+    "phone_e164": "+5500000000000",
+    "name": null,
+    "company": null,
+    "email": null
+  },
+  "message": {
+    "id": "msg_demo_001",
+    "type": "text",
+    "text": "Olá, preciso de suporte com meu computador.",
+    "received_at": "2026-01-01T12:00:00Z"
+  }
+}

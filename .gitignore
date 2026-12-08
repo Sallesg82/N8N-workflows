@@ -1,0 +1,29 @@
+# Segredos e configurações locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+private/
+**/*token*
+**/*secret*
+**/*credential*
+
+# Dados operacionais e exports privados
+private-workflows/
+production-exports/
+customer-data/
+*.dump
+*.sql.gz
+
+# Sistema/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+node_modules/
+dist/
+coverage/

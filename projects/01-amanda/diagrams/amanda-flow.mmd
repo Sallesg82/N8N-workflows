@@ -1,0 +1,30 @@
+flowchart TD
+    A([Mensagem recebida]) --> B[Webhook da plataforma]
+    B --> C[Identificar contato e conversa]
+    C --> D{Tipo de mensagem}
+    D -->|Texto| E[Normalizar texto]
+    D -->|Áudio| F[Baixar mídia]
+    F --> G[Preparar e descriptografar conforme protocolo]
+    G --> H[Converter para formato aceito]
+    H --> I[Transcrever áudio]
+    E --> J[Adicionar ao buffer Redis]
+    I --> J
+    J --> K[Aguardar janela de agrupamento]
+    K --> L[Recuperar mensagens acumuladas]
+    L --> M[Consultar estado no PostgreSQL]
+    M --> N{Cadastro completo?}
+    N -->|Não| O[Identificar primeiro campo pendente]
+    O --> P[Agente de coleta correspondente]
+    P --> Q[Validar resposta]
+    Q --> R[Persistir campo]
+    R --> M
+    N -->|Sim| S[Agente recepcionista]
+    S --> T{Classificação validada}
+    T -->|Suporte| U[Agente de suporte]
+    T -->|Financeiro| V[Preparar encaminhamento financeiro]
+    T -->|Comercial| W[Preparar encaminhamento comercial]
+    U --> X[Validar destino e dados]
+    V --> X
+    W --> X
+    X --> Y[Transferir ou encerrar via adaptador]
+    Y --> Z([Atualizar estado e concluir])

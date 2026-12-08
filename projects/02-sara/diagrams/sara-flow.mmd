@@ -1,0 +1,34 @@
+flowchart TD
+    A([Mensagem recebida]) --> B[Webhook e validação]
+    B --> C[Identificar contato e conversa]
+    C --> D[Normalizar texto, áudio ou imagem]
+    D --> E[Preparar mídia / transcrever quando aplicável]
+    E --> F[Redis: agrupar mensagens]
+    F --> G[Consultar cadastro e estado no PostgreSQL]
+    G --> H[Recepção e classificação geral]
+    H --> I{Área identificada}
+    I -->|Financeiro| J[Transferência para setor]
+    I -->|Comercial| K[Transferência para setor]
+    I -->|Suporte| L[Agente de triagem técnica]
+    L --> M{Categoria técnica}
+    M -->|Computador| N1[Fila: computador]
+    M -->|Infraestrutura| N2[Fila: infraestrutura]
+    M -->|Firewall| N3[Fila: firewall]
+    M -->|BitDefender| N4[Fila: BitDefender]
+    M -->|CoveBackup| N5[Fila: CoveBackup]
+    N1 --> O[Validar fila e dados]
+    N2 --> O
+    N3 --> O
+    N4 --> O
+    N5 --> O
+    O --> P[Autenticar no GLPI]
+    P --> Q[Criar chamado]
+    Q --> R{Criação confirmada?}
+    R -->|Não| S[Registrar falha e encaminhar revisão]
+    R -->|Sim| T[Persistir ID do chamado]
+    T --> U[Notificar equipe via adaptador WAHA]
+    U --> V[Aguardar e verificar]
+    V --> W{Solicitação assumida?}
+    W -->|Não| X[Escalonar conforme política]
+    X --> V
+    W -->|Sim| Y([Concluir e atualizar estado])

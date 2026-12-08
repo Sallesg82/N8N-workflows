@@ -1,0 +1,19 @@
+{
+  "event_id": "evt_sara_demo_001",
+  "tenant_id": "tenant_demo",
+  "conversation_id": "conv_sara_demo_001",
+  "contact": {
+    "external_id": "contact_demo_002",
+    "display_name": "Pessoa de demonstração"
+  },
+  "message": {
+    "id": "msg_sara_demo_001",
+    "type": "text",
+    "text": "Meu computador está muito lento e preciso de ajuda.",
+    "received_at": "2026-01-01T12:00:00Z"
+  },
+  "context": {
+    "profile_complete": true,
+    "existing_ticket_id": null
+  }
+}
