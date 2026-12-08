@@ -1,0 +1,4 @@
+# Evita publicar exports de fluxos e segredos por engano
+*.json
+.env
+.env.*
