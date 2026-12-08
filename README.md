@@ -1,103 +1,196 @@
-# N8N Workflows — Arquiteturas de Atendimento Inteligente
+<div align="center">
 
-[![n8n](https://img.shields.io/badge/automation-n8n-EA4B71)](https://n8n.io/)
-[![AI](https://img.shields.io/badge/AI-agentes%20especializados-6C5CE7)](#)
-[![Docs](https://img.shields.io/badge/docs-architecture-blue)](docs/architecture/overview.md)
-[![Security](https://img.shields.io/badge/security-sanitized-success)](docs/security/security.md)
+# N8N Automation Portfolio
 
-Portfólio técnico de arquiteturas de automação conversacional construídas com **n8n**, inteligência artificial, PostgreSQL, Redis e integrações externas.
+### Automação de processos · Integrações · Inteligência artificial
 
-Este repositório documenta duas soluções de referência:
+[![n8n](https://img.shields.io/badge/n8n-workflow%20automation-EA4B71?logo=n8n&logoColor=white)](https://n8n.io/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-automations-F7DF1E?logo=javascript&logoColor=222)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![APIs](https://img.shields.io/badge/APIs-REST%20%7C%20Webhooks-2563EB)](#competencias-demonstradas)
+[![Portfolio](https://img.shields.io/badge/status-portfolio%20demonstrativo-0F766E)](#transparencia-e-escopo)
 
-| Projeto | Escopo | Complexidade observada nos workflows de origem |
-|---|---|---:|
-| [01 — Atendimento e cadastro inteligente](projects/01-amanda/README.md) | Recepção, cadastro progressivo e roteamento por setor | 104 nós |
-| [02 — Triagem e service desk](projects/02-sara/README.md) | Triagem técnica, GLPI e notificações operacionais | 119 nós |
+**Portfólio técnico para demonstrar conhecimentos em n8n, desenho de workflows,
+integração de sistemas, automação de atendimento e aplicação de IA em processos.**
 
-> **Importante — propriedade intelectual:** os workflows originais foram desenvolvidos para um ambiente empresarial privado e não são distribuídos aqui. Este repositório contém documentação arquitetural e exemplos demonstrativos reconstruídos de forma genérica. Não representa um export dos sistemas originais nem inclui prompts proprietários, credenciais, endpoints internos ou dados de clientes.
+[Projetos](#projetos-em-destaque) · [Competências](#competencias-demonstradas) ·
+[Arquitetura](docs/architecture/overview.md) · [Como avaliar](docs/portfolio/how-to-review.md)
 
-## O que este repositório demonstra
+</div>
 
-- Orquestração de agentes de IA com responsabilidades delimitadas.
-- Processamento de mensagens de texto, áudio e imagem.
-- Agrupamento temporal de mensagens com Redis.
-- Persistência de contatos, estado de atendimento e contexto com PostgreSQL.
-- Separação entre interpretação probabilística da IA e execução determinística no workflow.
-- Integração conceitual com plataformas de atendimento, GLPI e serviços de mensageria.
-- Desenho de fluxos resilientes, observáveis e preparados para evolução.
+---
 
-## Comece por aqui
+## Sobre este portfólio
 
-1. [Visão geral da arquitetura](docs/architecture/overview.md)
-2. [Projeto 01 — AMANDA: atendimento e cadastro](projects/01-amanda/README.md)
-3. [Projeto 02 — SARA: triagem e service desk](projects/02-sara/README.md)
-4. [Decisões de engenharia](docs/architecture/decisions.md)
-5. [Segurança e publicação responsável](docs/security/security.md)
-6. [Glossário](docs/reference/glossary.md)
+Este repositório reúne documentação técnica, diagramas, exemplos de payloads e workflows
+demonstrativos relacionados a automações de atendimento e suporte.
 
-## Estrutura
+O objetivo é apresentar como estruturar soluções de automação: receber eventos, normalizar
+dados, controlar estado, aplicar regras de negócio, orquestrar serviços externos e tratar
+resultados e falhas.
+
+Os projetos de referência foram desenvolvidos em contexto empresarial privado. Por
+confidencialidade e propriedade intelectual, os exports originais não são publicados.
+Os arquivos JSON disponíveis aqui são **reconstruções demonstrativas e independentes**,
+com dados sintéticos e integrações externas simuladas ou descritas conceitualmente.
+
+## Projetos em destaque
+
+### 01 · AMANDA — Atendimento inteligente
+
+**Problema:** organizar a entrada de solicitações, identificar o contato, coletar dados
+progressivamente e direcionar a conversa para a área adequada.
+
+**Conceitos:** roteamento por setor, cadastro progressivo, tratamento de mensagens,
+estado conversacional e separação de responsabilidades.
+
+**Workflow original de referência:** 104 nós.
+
+[Ver estudo do projeto](projects/01-amanda/README.md) ·
+[Ver workflow demonstrativo](projects/01-amanda/workflow-demo/README.md)
+
+### 02 · SARA — Service Desk inteligente
+
+**Problema:** classificar solicitações técnicas, encaminhá-las para filas adequadas e
+estruturar a abertura e o acompanhamento de chamados.
+
+**Conceitos:** classificação, roteamento para múltiplas filas, integração conceitual com
+GLPI e notificações operacionais.
+
+**Workflow original de referência:** 119 nós.
+
+[Ver estudo do projeto](projects/02-sara/README.md) ·
+[Ver workflow demonstrativo](projects/02-sara/workflow-demo/README.md)
+
+> Os números de nós referem-se aos workflows originais privados analisados como referência,
+> não aos JSONs demonstrativos publicados neste repositório.
+
+## Competências demonstradas
+
+| Área | Conhecimentos apresentados |
+|---|---|
+| n8n | Workflows, nós, conexões, expressões, roteamento e organização de automações |
+| Integrações | APIs REST, webhooks, autenticação conceitual e contratos de dados |
+| Dados | JSON, modelagem de payloads, PostgreSQL e persistência de estado |
+| Orquestração | Redis, agregação de mensagens, controle de contexto e fluxo entre etapas |
+| IA aplicada | Agentes especializados, classificação, extração e processamento de mensagens |
+| Multimodalidade | Padrões de tratamento para texto, áudio e imagem |
+| Service Desk | Classificação de incidentes, filas de atendimento e integração conceitual com GLPI |
+| Engenharia | Idempotência, observabilidade, tratamento de erros, segurança e documentação |
+
+Consulte a [matriz de competências](docs/portfolio/skills-matrix.md) para localizar as
+evidências técnicas. A tabela descreve temas documentados e demonstrados pelos artefatos;
+não representa certificação nem comprova, por si só, execução em produção.
+
+## Tecnologias e ferramentas
+
+![n8n](https://img.shields.io/badge/n8n-EA4B71?logo=n8n&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=222)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white)
+![OpenAI](https://img.shields.io/badge/OpenAI-412991?logo=openai&logoColor=white)
+![GLPI](https://img.shields.io/badge/GLPI-2C3E50)
+![REST API](https://img.shields.io/badge/REST-API-2563EB)
+![Webhooks](https://img.shields.io/badge/Webhooks-events-0F766E)
+![Docker](https://img.shields.io/badge/Docker-containers-2496ED?logo=docker&logoColor=white)
+
+## Como explorar o repositório
+
+1. Comece pela [visão geral da arquitetura](docs/architecture/overview.md).
+2. Leia o estudo de caso [AMANDA](projects/01-amanda/README.md).
+3. Leia o estudo de caso [SARA](projects/02-sara/README.md).
+4. Explore os [padrões de integração](integrations/).
+5. Consulte confiabilidade, observabilidade e segurança em `docs/`.
+6. Use o [guia para avaliar o portfólio](docs/portfolio/how-to-review.md).
+
+## Executar e validar os exemplos
+
+Os workflows demonstrativos usam dados sintéticos e não conectam automaticamente a
+WhatsApp, OpenAI, PostgreSQL, Redis ou GLPI. Não são deploys de produção.
+
+### Requisitos
+
+- Python 3.9 ou superior para validar os arquivos JSON.
+- Uma instância de desenvolvimento do n8n para importar e executar os workflows.
+- Nenhuma dependência Python externa é necessária para a validação.
+
+### Validar os artefatos
+
+Na raiz do repositório:
+
+```bash
+python3 scripts/validate_portfolio.py
+```
+
+Ou, se `make` estiver instalado:
+
+```bash
+make validate
+```
+
+A validação verifica a sintaxe dos JSONs, os campos essenciais dos nós e se as conexões
+apontam para nós existentes. Ela não substitui a importação e execução no n8n.
+
+### Importar no n8n
+
+1. Abra uma instância de desenvolvimento do n8n.
+2. Escolha importar workflow a partir de arquivo.
+3. Importe `amanda-demo.json` ou `sara-demo.json` na pasta `workflow-demo` correspondente.
+4. Confira os nós e conexões no editor.
+5. Execute manualmente com os dados sintéticos configurados.
+6. Leia o README dentro da pasta `workflow-demo`.
+
+A compatibilidade de parâmetros pode variar entre versões do n8n; revise os nós no editor
+da versão instalada antes de adaptar qualquer exemplo.
+
+## Estrutura do repositório
 
 ```text
 .
+├── .github/workflows/       # validação automática dos JSONs
 ├── docs/
-│   ├── architecture/
-│   ├── operations/
-│   ├── reference/
-│   └── security/
+│   ├── architecture/        # visão, modelo de dados e decisões
+│   ├── operations/          # confiabilidade e observabilidade
+│   ├── portfolio/           # avaliação e matriz técnica
+│   ├── reference/           # glossário
+│   └── security/            # publicação segura
+├── integrations/            # padrões de integração
 ├── projects/
-│   ├── 01-amanda/
-│   │   ├── diagrams/
-│   │   ├── examples/
-│   │   └── workflow-demo/
-│   └── 02-sara/
-│       ├── diagrams/
-│       ├── examples/
-│       └── workflow-demo/
-├── integrations/
-├── templates/
-└── .github/
+│   ├── 01-amanda/           # estudo de caso + workflow demonstrativo
+│   └── 02-sara/             # estudo de caso + workflow demonstrativo
+├── scripts/                 # validação local
+└── templates/               # exemplos de configuração e schemas
 ```
 
-## Status dos artefatos
+## Transparência e escopo
 
-| Artefato | Status | Observação |
-|---|---|---|
-| Documentação arquitetural | Publicável | Descreve padrões e responsabilidades sem reproduzir implementação privada |
-| Diagramas Mermaid | Publicáveis | Representação funcional de alto nível |
-| JSONs demonstrativos | Exemplos | Workflows mínimos, com dados sintéticos e sem credenciais |
-| Workflows empresariais originais | Não incluídos | Permanecem privados |
-| Configurações de produção | Não incluídas | Devem ser criadas no ambiente de destino |
+- Os workflows empresariais originais não estão neste repositório.
+- Os workflows JSON publicados são demonstrações reconstruídas, com dados fictícios.
+- Não são publicados tokens, credenciais, endpoints internos, dados de clientes ou prompts proprietários.
+- Integrações externas são descritas como arquitetura ou simuladas nos exemplos; não estão configuradas para produção.
+- Os diagramas descrevem o comportamento arquitetural de referência, não uma exportação literal dos fluxos privados.
+- Resultados e métricas de produção não são declarados sem evidência pública que os sustente.
 
-## Executar os exemplos
+## Evolução planejada
 
-Os JSONs em `workflow-demo/` são exemplos didáticos de estrutura n8n. Eles usam dados sintéticos e não chamam APIs externas. Importe-os em uma instância de desenvolvimento do n8n e revise os nós antes de adaptar.
+- [ ] Adicionar testes de contrato para entradas e saídas dos workflows.
+- [ ] Criar exemplos de tratamento centralizado de erros.
+- [ ] Demonstrar idempotência e controle de concorrência.
+- [ ] Adicionar testes de integração com serviços simulados.
+- [ ] Versionar migrações SQL de demonstração.
+- [ ] Incluir capturas de tela próprias do n8n, sem dados sensíveis.
 
-1. Faça backup da instância de desenvolvimento.
-2. Importe o JSON pelo editor do n8n.
-3. Execute manualmente com os dados de exemplo documentados no projeto.
-4. Não conecte credenciais reais sem configurar autenticação, validação e tratamento de erros.
+## Contato
 
-Os exemplos não substituem os workflows privados e não são uma instalação pronta para produção.
+- **GitHub:** [@Sallesg82](https://github.com/Sallesg82)
+- **Repositório:** [N8N-workflows](https://github.com/Sallesg82/N8N-workflows)
 
-## Princípios de engenharia
+Adicione LinkedIn e e-mail profissional se desejar torná-los públicos. Evite publicar telefone
+pessoal ou outros dados privados.
 
-- **Contrato antes da integração:** padronizar entradas e saídas entre módulos.
-- **Estado explícito:** persistir o que precisa sobreviver entre execuções.
-- **Idempotência:** impedir efeitos duplicados em reentregas de eventos.
-- **Menor privilégio:** credenciais específicas por integração e ambiente.
-- **Falha observável:** registrar contexto técnico sem vazar dados pessoais ou segredos.
-- **IA com limites:** modelos classificam e extraem; regras determinísticas autorizam ações.
-- **Separação de canais:** lógica de negócio independente do provedor de WhatsApp.
+---
 
-## Roadmap sugerido
+<div align="center">
 
-- [ ] Adicionar testes automatizados de contratos de payload.
-- [ ] Implementar exemplo completo de adaptador de canal.
-- [ ] Demonstrar idempotência e controle de concorrência com Redis.
-- [ ] Incluir migrações SQL versionadas para um esquema de demonstração.
-- [ ] Criar workflow de tratamento centralizado de falhas.
-- [ ] Adicionar métricas de latência, taxa de transferência e falhas.
+**Portfólio técnico de automação com n8n**
 
-## Licença e uso
-
-Consulte [LICENSE](LICENSE). Os exemplos são fornecidos para estudo e adaptação. Marcas e serviços de terceiros pertencem aos respectivos titulares.
+</div>
